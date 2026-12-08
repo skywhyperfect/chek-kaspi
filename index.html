@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чек за Kaspi — куда ушли твои деньги за год</title>
+<meta name="description" content="Загрузи выписку Kaspi Gold и получи чек за год: сколько потратил, на что и кому скидываешь. Выписка не покидает телефон.">
+<meta property="og:title" content="Чек за Kaspi">
+<meta property="og:description" content="Куда ушли твои деньги за год? Узнай за минуту.">
+<meta name="theme-color" content="#0c3a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <div class="challenge" id="challengeBanner" hidden>
+    <div class="ch-title">Тебя вызвали на батл</div>
+    <p id="challengeText"></p>
+  </div>
+
+  <header class="hero">
+    <h1>Куда ушли твои деньги?</h1>
+    <p class="lead">Загрузи выписку Kaspi Gold и получи чек за год: сколько потратил, на что и кому скидываешь.</p>
+  </header>
+
+  <div class="cheque sample" aria-hidden="true">
+    <div class="c-head"><span class="c-title">Чек</span><span class="c-no">№ 000 812<br>за год</span></div>
+    <div class="c-amount">412 380 ₸</div>
+    <div class="c-words">четыреста двенадцать тысяч триста восемьдесят тенге</div>
+    <div class="c-row"><span>🛵 Доставка еды</span><b>96 400 ₸</b></div>
+    <div class="c-row"><span>🌯 Фастфуд и кафе</span><b>71 250 ₸</b></div>
+    <div class="c-stamp">Король доставки</div>
+  </div>
+
+  <section class="upload">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".pdf,application/pdf">
+      <span class="drop-title">Загрузить выписку</span>
+      <span class="drop-sub">PDF из приложения Kaspi.kz</span>
+    </label>
+    <p class="safe">Выписка читается прямо на телефоне и никуда не отправляется. ФИО, ИИН и номер счёта сайт пропускает.</p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="howto">
+    <h2>Где взять выписку</h2>
+    <ol>
+      <li>Открой приложение <b>Kaspi.kz</b> и нажми на свою карту <b>Kaspi Gold</b>.</li>
+      <li>Нажми <b>Выписка</b> и выбери период. Лучше всего <b>за год</b>.</li>
+      <li>Сохрани PDF в <b>Файлы</b> или отправь его себе.</li>
+      <li>Вернись сюда и нажми <b>Загрузить выписку</b>.</li>
+    </ol>
+  </section>
+
+  <footer class="foot">Неофициальный сайт, не связан с АО «Kaspi Bank». Сделал <a href="https://skywhyperfect.vercel.app/#tools">@skywhyperfect</a>, другие мои утилиты там же</footer>
+</main>
+
+<div id="story" class="story" hidden>
+  <div class="bars" id="bars"></div>
+  <button class="close" id="skip" aria-label="Пропустить и открыть чек">Чек</button>
+  <div class="slides" id="slides"></div>
+</div>
+
+<main id="result" class="screen" hidden>
+  <div class="battle-box" id="battleBox" hidden>
+    <div class="ch-title">Батл</div>
+    <p id="battleVerdict"></p>
+    <button class="btn primary" id="shareBattle">Поделиться батлом</button>
+  </div>
+  <div class="cheque" id="cheque"></div>
+  <div class="actions">
+    <button class="btn primary" id="share">Поделиться чеком</button>
+    <div class="battle-make">
+      <label for="nick">Как тебя подписать в батле</label>
+      <input id="nick" maxlength="20" placeholder="например, Алихан" autocomplete="off">
+      <button class="btn" id="challenge">Вызвать друга на батл</button>
+    </div>
+    <button class="btn" id="save">Скачать картинку</button>
+    <button class="btn" id="replay">Смотреть карточки заново</button>
+    <button class="btn ghost" id="again">Загрузить другую выписку</button>
+  </div>
+</main>
+
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
